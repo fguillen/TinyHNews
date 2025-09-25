@@ -2,12 +2,15 @@
 
 source "https://rubygems.org"
 
-# Specify your gem's dependencies in HNMCP.gemspec
+# Specify your gem's dependencies in hn_mcp.gemspec
 gemspec
 
 gem "irb"
-gem "rake", "~> 13.0"
+gem "rake"
 
-gem "minitest", "~> 5.16"
+gem "faraday"
+gem "kramdown"
+gem "minitest"
+gem "webmock"
 
-gem "rubocop", "~> 1.21"
+gem "rubocop"

@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require_relative "lib/HNMCP/version"
+require_relative "lib/hn_mcp/version"
 
 Gem::Specification.new do |spec|
-  spec.name = "HNMCP"
+  spec.name = "hn_mcp"
   spec.version = HNMCP::VERSION
   spec.authors = ["Fernando Guillén Suárez"]
   spec.email = ["fguillen.mail@gmail.com"]

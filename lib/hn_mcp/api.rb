@@ -1,10 +1,28 @@
+require "faraday"
+
 module HNMCP
   class API
-    def get_top_stories
+    def topstories
       client.get("topstories.json").body
     end
 
-    def get_item(item_id)
+    def newstories
+      client.get("newstories.json").body
+    end
+
+    def beststories
+      client.get("beststories.json").body
+    end
+
+    def story(story_id)
+      item(story_id)
+    end
+
+    def comment(comment_id)
+      item(comment_id)
+    end
+
+    def item(item_id)
       client.get("item/#{item_id}.json").body
     end
 
