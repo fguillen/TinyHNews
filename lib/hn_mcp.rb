@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require_relative "hn_mcp/version"
+require_relative "HNMCP/version"
 
-module HnMcp
+module HNMCP
   class Error < StandardError; end
   # Your code goes here...
 end
