@@ -1,6 +1,6 @@
 module HNMCP
   class Story
-    attr_reader :id, :by, :descendants, :kids, :score, :time, :title, :type, :url
+    attr_reader :id, :by, :descendants, :kids, :score, :time, :title, :type, :url, :content, :comments
 
     def initialize(id)
       @id = id
@@ -9,7 +9,7 @@ module HNMCP
     def wrap
       fetch
       scrap
-      fetch_comments
+      load_comments
     end
 
     private
@@ -30,23 +30,20 @@ module HNMCP
       @content = HNMCP::Scraper.to_markdown(@url)
     end
 
-    def fetch_comments
+    def load_comments
       return [] unless @kids
 
-      @comments = comments(comment_ids: @kids)
+      @comments = fetch_comments(comment_ids: @kids)
     end
 
-    def comments(comment_ids:, aggregated_comments: [], limit: 100)
+    def fetch_comments(comment_ids:, aggregated_comments: [], limit: 100)
       comment_ids.each do |comment_id|
         break if aggregated_comments.size >= limit
 
-        comment = HNMCP::API.story(comment_id)
+        comment = HNMCP::API.comment(comment_id)
 
-        if comment["kids"]
-          comments(comment["kids"], aggregated_comments:, limit:)
-        else
-          aggregated_comments << comment["text"]
-        end
+        aggregated_comments << comment["text"]
+        fetch_comments(comment_ids: comment["kids"], aggregated_comments:, limit:) if comment["kids"]&.any?
       end
 
       aggregated_comments

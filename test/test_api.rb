@@ -13,7 +13,7 @@ class TestAPI < Minitest::Test
     #   .to_return(status: 200, body: "[1, 2, 3, 4, 5]", headers: { "Content-Type" => "application/json" })
     WebMock.allow_net_connect!
 
-    result = @api.get_top_stories
+    result = @api.topstories
 
     puts ">>> result: #{result}"
 
@@ -41,7 +41,7 @@ class TestAPI < Minitest::Test
     stub_request(:get, "https://hacker-news.firebaseio.com/v0/item/#{item_id}.json")
       .to_return(status: 200, body: expected_response, headers: { "Content-Type" => "application/json" })
 
-    result = @api.get_item(item_id)
+    result = @api.item(item_id)
 
     assert_equal expected_response, result
     assert_requested :get, "https://hacker-news.firebaseio.com/v0/item/#{item_id}.json"
@@ -53,7 +53,7 @@ class TestAPI < Minitest::Test
     stub_request(:get, "https://hacker-news.firebaseio.com/v0/item/#{item_id}.json")
       .to_return(status: 200, body: "null", headers: { "Content-Type" => "application/json" })
 
-    result = @api.get_item(item_id)
+    result = @api.item(item_id)
 
     assert_equal "null", result
   end

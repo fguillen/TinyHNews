@@ -11,6 +11,6 @@ gem "rake"
 gem "faraday"
 gem "kramdown"
 gem "minitest"
-gem "webmock"
-
+gem "mocha"
 gem "rubocop"
+gem "webmock"
