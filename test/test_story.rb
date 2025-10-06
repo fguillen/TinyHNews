@@ -54,27 +54,26 @@ class TestStory < Minitest::Test
   end
 
   def test_wrap_method_fetches_and_processes_story
-    # Mock API responses
     TinyHNews::API.expects(:story).with(@story_id).returns(@story_data)
     TinyHNews::API.expects(:comment).with(40_896_687).returns(@comment_data)
     TinyHNews::API.expects(:comment).with(40_896_744).returns(@nested_comment_data)
     TinyHNews::API.expects(:comment).with(40_896_961).returns(@child_comment_data)
-    TinyHNews::Scraper.expects(:to_markdown).with("https://example.com/test-story").returns("# Test Content\n\nThis is scraped content.")
+    TinyHNews::Scraper
+      .expects(:to_markdown)
+      .with("https://example.com/test-story")
+      .returns("# Test Content\n\nThis is scraped article.")
 
     story = TinyHNews::Story.new(@story_id)
     story.wrap
 
     assert_equal "ocwt", story.by
-    assert_equal 142, story.descendants
     assert_equal [40_896_687, 40_896_961], story.kids
     assert_equal 234, story.score
     assert_equal 1_718_831_445, story.time
     assert_equal "Hacker News API Test Story", story.title
     assert_equal "story", story.type
     assert_equal "https://example.com/test-story", story.url
-    assert_equal "# Test Content\n\nThis is scraped content.", story.content
-
-    puts ">>> story.comments: #{story.comments.inspect}"
+    assert_equal "# Test Content\n\nThis is scraped article.", story.article
 
     assert_equal 3, story.comments.size
     assert_includes story.comments, "This is a test comment 1"

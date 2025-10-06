@@ -1,6 +1,6 @@
 module TinyHNews
   class Story
-    attr_reader :id, :by, :descendants, :kids, :score, :time, :title, :type, :url, :content, :comments
+    attr_reader :id, :by, :descendants, :kids, :score, :time, :title, :type, :url, :text, :comments, :article
 
     def initialize(id)
       @id = id
@@ -10,24 +10,26 @@ module TinyHNews
       fetch
       scrap
       load_comments
+      self
     end
 
     private
 
     def fetch
       response = TinyHNews::API.story(@id)
+      @title = response["title"]
+      @type = response["type"]
       @by = response["by"]
-      @descendants = response["descendants"]
+      @url = response["url"]
+      @text = response["text"]
       @kids = response["kids"]
       @score = response["score"]
       @time = response["time"]
-      @title = response["title"]
-      @type = response["type"]
-      @url = response["url"]
+      @article = nil
     end
 
     def scrap
-      @content = TinyHNews::Scraper.to_markdown(@url)
+      @article = TinyHNews::Scraper.to_markdown(@url)
     end
 
     def load_comments
