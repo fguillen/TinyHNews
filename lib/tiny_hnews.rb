@@ -6,5 +6,5 @@ require_relative "tiny_hnews/news"
 require_relative "tiny_hnews/story"
 require_relative "tiny_hnews/scraper"
 
-module TiniyHNews
+module TinyHNews
 end

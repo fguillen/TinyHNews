@@ -2,8 +2,8 @@
 
 require "test_helper"
 
-class TestTiniyHNews < Minitest::Test
+class TestTinyHNews < Minitest::Test
   def test_that_it_has_a_version_number
-    refute_nil ::TiniyHNews::VERSION
+    refute_nil ::TinyHNews::VERSION
   end
 end

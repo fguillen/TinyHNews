@@ -4,7 +4,7 @@ require_relative "lib/tiny_hnews/version"
 
 Gem::Specification.new do |spec|
   spec.name = "tiny_hnews"
-  spec.version = TiniyHNews::VERSION
+  spec.version = TinyHNews::VERSION
   spec.authors = ["Fernando Guillén Suárez"]
   spec.email = ["fguillen.mail@gmail.com"]
 
@@ -32,9 +32,13 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  # Uncomment to register a new dependency of your gem
-  # spec.add_dependency "example-gem", "~> 1.0"
+  spec.add_dependency "faraday"
+  spec.add_dependency "json"
+  spec.add_dependency "kramdown"
 
-  # For more information and examples about making a new gem, check out our
-  # guide at: https://bundler.io/guides/creating_gem.html
+  spec.add_development_dependency "debug"
+  spec.add_development_dependency "minitest"
+  spec.add_development_dependency "mocha"
+  spec.add_development_dependency "rubocop"
+  spec.add_development_dependency "webmock"
 end

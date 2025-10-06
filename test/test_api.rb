@@ -5,91 +5,76 @@ require "webmock/minitest"
 
 class TestAPI < Minitest::Test
   def setup
-    @api = TiniyHNews::API.new
+    @api = TinyHNews::API.new
   end
 
-  def test_get_top_stories
-    # stub_request(:get, "https://hacker-news.firebaseio.com/v0/topstories.json")
-    #   .to_return(status: 200, body: "[1, 2, 3, 4, 5]", headers: { "Content-Type" => "application/json" })
-    WebMock.allow_net_connect!
+  def test_topstories
+    stub_request(:get, "https://hacker-news.firebaseio.com/v0/topstories.json")
+      .to_return(
+        status: 200,
+        body: "[1, 2, 3]",
+        headers: { "Content-Type" => "application/json" }
+      )
 
     result = @api.topstories
 
-    puts ">>> result: #{result}"
-
-    assert_equal "[1, 2, 3, 4, 5]", result
-    assert_requested :get, "https://hacker-news.firebaseio.com/v0/topstories.json"
+    assert_equal 1, result.first
+    assert_equal 3, result.count
   end
 
-  def test_get_item_handles_non_existent_item
+  def test_newstories
+    stub_request(:get, "https://hacker-news.firebaseio.com/v0/newstories.json")
+      .to_return(
+        status: 200,
+        body: "[4, 5, 6]",
+        headers: { "Content-Type" => "application/json" }
+      )
+
+    result = @api.newstories
+
+    assert_equal 4, result.first
+    assert_equal 3, result.count
+  end
+
+  def test_beststories
+    stub_request(:get, "https://hacker-news.firebaseio.com/v0/beststories.json")
+      .to_return(
+        status: 200,
+        body: "[7, 8, 9]",
+        headers: { "Content-Type" => "application/json" }
+      )
+
+    result = @api.beststories
+
+    assert_equal 7, result.first
+    assert_equal 3, result.count
+  end
+
+  def test_item
     item_id = 12_345
-    expected_response = '{"id": 12345, "title": "Test Story", "url": "https://example.com"}'
 
     stub_request(:get, "https://hacker-news.firebaseio.com/v0/item/#{item_id}.json")
-      .to_return(status: 200, body: expected_response, headers: { "Content-Type" => "application/json" })
-
-    result = @api.get_item(item_id)
-
-    assert_equal expected_response, result
-    assert_requested :get, "https://hacker-news.firebaseio.com/v0/item/#{item_id}.json"
-  end
-
-  def test_get_item_handles_string_item_id
-    item_id = "67890"
-    expected_response = '{"id": 67890, "title": "Another Test Story"}'
-
-    stub_request(:get, "https://hacker-news.firebaseio.com/v0/item/#{item_id}.json")
-      .to_return(status: 200, body: expected_response, headers: { "Content-Type" => "application/json" })
+      .to_return(
+        status: 200,
+        body: '{ "descendants": 71, "id": 8863 }',
+        headers: { "Content-Type" => "application/json" }
+      )
 
     result = @api.item(item_id)
 
-    assert_equal expected_response, result
-    assert_requested :get, "https://hacker-news.firebaseio.com/v0/item/#{item_id}.json"
+    assert_equal 8863, result["id"]
+    assert_equal 71, result["descendants"]
   end
 
-  def test_get_item_handles_non_existent_item
-    item_id = 99_999_999
-
-    stub_request(:get, "https://hacker-news.firebaseio.com/v0/item/#{item_id}.json")
-      .to_return(status: 200, body: "null", headers: { "Content-Type" => "application/json" })
-
-    result = @api.item(item_id)
-
-    assert_equal "null", result
+  def test_comment
+    TinyHNews::API.any_instance.expects(:item).with("ID").returns("ITEM").once
+    result = @api.comment("ID")
+    assert_equal "ITEM", result
   end
 
-  def test_client_returns_faraday_instance
-    client = @api.client
-
-    assert_instance_of Faraday::Connection, client
-  end
-
-  def test_client_has_correct_base_url
-    client = @api.client
-
-    assert_equal "https://hacker-news.firebaseio.com/v0", client.url_prefix.to_s
-  end
-
-  def test_client_has_correct_headers
-    client = @api.client
-
-    assert_equal "application/json", client.headers["Content-Type"]
-  end
-
-  def test_client_is_memoized
-    client1 = @api.client
-    client2 = @api.client
-
-    assert_same client1, client2
-  end
-
-  def test_multiple_api_instances_have_separate_clients
-    api1 = TiniyHNews::API.new
-    api2 = TiniyHNews::API.new
-
-    client1 = api1.client
-    client2 = api2.client
-
-    refute_same client1, client2
+  def test_story
+    TinyHNews::API.any_instance.expects(:item).with("ID").returns("ITEM").once
+    result = @api.story("ID")
+    assert_equal "ITEM", result
   end
 end

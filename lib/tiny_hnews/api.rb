@@ -1,17 +1,17 @@
 require "faraday"
 
-module TiniyHNews
+module TinyHNews
   class API
     def topstories
-      client.get("topstories.json").body
+      JSON.parse(client.get("topstories.json").body)
     end
 
     def newstories
-      client.get("newstories.json").body
+      JSON.parse(client.get("newstories.json").body)
     end
 
     def beststories
-      client.get("beststories.json").body
+      JSON.parse(client.get("beststories.json").body)
     end
 
     def story(story_id)
@@ -23,7 +23,7 @@ module TiniyHNews
     end
 
     def item(item_id)
-      client.get("item/#{item_id}.json").body
+      JSON.parse(client.get("item/#{item_id}.json").body)
     end
 
     def client

@@ -1,4 +1,4 @@
-module TiniyHNews
+module TinyHNews
   class Story
     attr_reader :id, :by, :descendants, :kids, :score, :time, :title, :type, :url, :content, :comments
 
@@ -15,7 +15,7 @@ module TiniyHNews
     private
 
     def fetch
-      response = TiniyHNews::API.story(@id)
+      response = TinyHNews::API.story(@id)
       @by = response["by"]
       @descendants = response["descendants"]
       @kids = response["kids"]
@@ -27,7 +27,7 @@ module TiniyHNews
     end
 
     def scrap
-      @content = TiniyHNews::Scraper.to_markdown(@url)
+      @content = TinyHNews::Scraper.to_markdown(@url)
     end
 
     def load_comments
@@ -40,7 +40,7 @@ module TiniyHNews
       comment_ids.each do |comment_id|
         break if aggregated_comments.size >= limit
 
-        comment = TiniyHNews::API.comment(comment_id)
+        comment = TinyHNews::API.comment(comment_id)
 
         aggregated_comments << comment["text"]
         fetch_comments(comment_ids: comment["kids"], aggregated_comments:, limit:) if comment["kids"]&.any?

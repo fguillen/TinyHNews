@@ -46,7 +46,7 @@ class TestStory < Minitest::Test
   end
 
   def test_story_initialization
-    story = TiniyHNews::Story.new(@story_id)
+    story = TinyHNews::Story.new(@story_id)
     assert_equal @story_id, story.id
     assert_nil story.by
     assert_nil story.title
@@ -55,13 +55,13 @@ class TestStory < Minitest::Test
 
   def test_wrap_method_fetches_and_processes_story
     # Mock API responses
-    TiniyHNews::API.expects(:story).with(@story_id).returns(@story_data)
-    TiniyHNews::API.expects(:comment).with(40_896_687).returns(@comment_data)
-    TiniyHNews::API.expects(:comment).with(40_896_744).returns(@nested_comment_data)
-    TiniyHNews::API.expects(:comment).with(40_896_961).returns(@child_comment_data)
-    TiniyHNews::Scraper.expects(:to_markdown).with("https://example.com/test-story").returns("# Test Content\n\nThis is scraped content.")
+    TinyHNews::API.expects(:story).with(@story_id).returns(@story_data)
+    TinyHNews::API.expects(:comment).with(40_896_687).returns(@comment_data)
+    TinyHNews::API.expects(:comment).with(40_896_744).returns(@nested_comment_data)
+    TinyHNews::API.expects(:comment).with(40_896_961).returns(@child_comment_data)
+    TinyHNews::Scraper.expects(:to_markdown).with("https://example.com/test-story").returns("# Test Content\n\nThis is scraped content.")
 
-    story = TiniyHNews::Story.new(@story_id)
+    story = TinyHNews::Story.new(@story_id)
     story.wrap
 
     assert_equal "ocwt", story.by
