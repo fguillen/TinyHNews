@@ -1,4 +1,4 @@
-module HNMCP
+module TiniyHNews
   class Story
     attr_reader :id, :by, :descendants, :kids, :score, :time, :title, :type, :url, :content, :comments
 
@@ -15,7 +15,7 @@ module HNMCP
     private
 
     def fetch
-      response = HNMCP::API.story(@id)
+      response = TiniyHNews::API.story(@id)
       @by = response["by"]
       @descendants = response["descendants"]
       @kids = response["kids"]
@@ -27,7 +27,7 @@ module HNMCP
     end
 
     def scrap
-      @content = HNMCP::Scraper.to_markdown(@url)
+      @content = TiniyHNews::Scraper.to_markdown(@url)
     end
 
     def load_comments
@@ -40,7 +40,7 @@ module HNMCP
       comment_ids.each do |comment_id|
         break if aggregated_comments.size >= limit
 
-        comment = HNMCP::API.comment(comment_id)
+        comment = TiniyHNews::API.comment(comment_id)
 
         aggregated_comments << comment["text"]
         fetch_comments(comment_ids: comment["kids"], aggregated_comments:, limit:) if comment["kids"]&.any?

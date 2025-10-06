@@ -5,7 +5,7 @@ require "webmock/minitest"
 
 class TestAPI < Minitest::Test
   def setup
-    @api = HNMCP::API.new
+    @api = TiniyHNews::API.new
   end
 
   def test_get_top_stories
@@ -84,8 +84,8 @@ class TestAPI < Minitest::Test
   end
 
   def test_multiple_api_instances_have_separate_clients
-    api1 = HNMCP::API.new
-    api2 = HNMCP::API.new
+    api1 = TiniyHNews::API.new
+    api2 = TiniyHNews::API.new
 
     client1 = api1.client
     client2 = api2.client

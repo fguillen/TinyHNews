@@ -2,7 +2,7 @@
 
 source "https://rubygems.org"
 
-# Specify your gem's dependencies in hn_mcp.gemspec
+# Specify your gem's dependencies in tiny_hnews.gemspec
 gemspec
 
 gem "irb"

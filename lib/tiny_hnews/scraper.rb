@@ -1,7 +1,7 @@
 require "kramdown"
 require "faraday"
 
-module HNMCP
+module TiniyHNews
   class Scraper
     def self.to_markdown(url)
       html = to_html(url)

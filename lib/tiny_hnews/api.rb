@@ -1,6 +1,6 @@
 require "faraday"
 
-module HNMCP
+module TiniyHNews
   class API
     def topstories
       client.get("topstories.json").body

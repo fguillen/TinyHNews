@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    hn_mcp (0.1.0)
+    tiny_hnews (0.1.0)
 
 GEM
   remote: https://rubygems.org/
@@ -92,7 +92,7 @@ PLATFORMS
 
 DEPENDENCIES
   faraday
-  hn_mcp!
+  tiny_hnews!
   irb
   kramdown
   minitest
