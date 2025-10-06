@@ -34,7 +34,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "faraday"
   spec.add_dependency "json"
-  spec.add_dependency "kramdown"
+  spec.add_dependency "reverse_markdown"
 
   spec.add_development_dependency "debug"
   spec.add_development_dependency "minitest"

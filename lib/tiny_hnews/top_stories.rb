@@ -1,7 +1,15 @@
 module TinyHNews
   class TopStories
-    def initialize(number_of_stories: 10)
+    attr_reader :stories
+
+    def initialize(
+      number_of_stories: 10,
+      comments_depth: 2,
+      comments_limit: 20
+    )
       @number_of_stories = number_of_stories
+      @comments_depth = comments_depth
+      @comments_limit = comments_limit
       @stories = []
     end
 
@@ -10,7 +18,11 @@ module TinyHNews
 
       @stories =
         top_stories.map do |story_id|
-          TinyHNews::Story.new(story_id).wrap
+          TinyHNews::Story.new(
+            id: story_id,
+            comments_depth: @comments_depth,
+            comments_limit: @comments_limit
+          ).wrap
         end
     end
   end
