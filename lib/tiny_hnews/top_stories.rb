@@ -24,6 +24,8 @@ module TinyHNews
             comments_limit: @comments_limit
           ).wrap
         end
+
+      self
     end
   end
 end

@@ -1,0 +1,20 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "bundler/setup"
+require "tiny_hnews"
+
+TinyHNews::TopStories.new(number_of_stories: 5, comments_depth: 1, comments_limit: 5).fetch.stories.each do |story|
+  puts "## #{story.title}"
+  puts
+  puts "_by #{story.by} | #{story.url}_"
+  puts
+  puts story.article.split("\n").first(50).join("\n") if story.article
+  puts
+  puts "### Comments"
+  puts
+  puts story.comments
+  puts
+  puts "---"
+  puts
+end
