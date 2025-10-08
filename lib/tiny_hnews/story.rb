@@ -31,7 +31,7 @@ module TinyHNews
     end
 
     def scrap
-      @article = TinyHNews::Scraper.to_markdown(@url)
+      @article = TinyHNews::ToMarkdown.from_url(@url)
     end
 
     def load_comments
@@ -50,7 +50,7 @@ module TinyHNews
 
         comment = TinyHNews::API.comment(comment_id)
 
-        aggregated_comments << comment["text"]
+        aggregated_comments << ToMarkdown.from_hml(comment["text"])
 
         next if current_depth + 1 >= @comments_depth
         next if comment["kids"].nil? || comment["kids"].empty?

@@ -46,7 +46,7 @@ class TestStory < Minitest::Test
   end
 
   def test_story_initialization
-    story = TinyHNews::Story.new(@story_id)
+    story = TinyHNews::Story.new(id: @story_id)
     assert_equal @story_id, story.id
     assert_nil story.by
     assert_nil story.title
@@ -58,12 +58,12 @@ class TestStory < Minitest::Test
     TinyHNews::API.expects(:comment).with(40_896_687).returns(@comment_data)
     TinyHNews::API.expects(:comment).with(40_896_744).returns(@nested_comment_data)
     TinyHNews::API.expects(:comment).with(40_896_961).returns(@child_comment_data)
-    TinyHNews::Scraper
+    TinyHNews::ToMarkdown
       .expects(:to_markdown)
       .with("https://example.com/test-story")
       .returns("# Test Content\n\nThis is scraped article.")
 
-    story = TinyHNews::Story.new(@story_id)
+    story = TinyHNews::Story.new(id: @story_id)
     story.wrap
 
     assert_equal "ocwt", story.by
