@@ -1,0 +1,2 @@
+- [ ] Cache
+- [ ] Don't download article if it is not used
