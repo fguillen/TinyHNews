@@ -9,7 +9,7 @@ Gem::Specification.new do |spec|
   spec.email = ["fguillen.mail@gmail.com"]
 
   spec.summary = "Fetch and display top stories from Hacker News."
-  spec.description = "A command-line tool to fetch and display top stories from Hacker News, including comments and article content."
+  spec.description = "Tool to fetch and display top stories from Hacker News, including comments and article content."
   spec.homepage = "https://github.com/fguillen/TinyHNews"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.2.0"
