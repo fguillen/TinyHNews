@@ -59,7 +59,7 @@ class TestStory < Minitest::Test
     TinyHNews::API.expects(:comment).with(40_896_744).returns(@nested_comment_data)
     TinyHNews::API.expects(:comment).with(40_896_961).returns(@child_comment_data)
     TinyHNews::ToMarkdown
-      .expects(:to_markdown)
+      .expects(:from_url)
       .with("https://example.com/test-story")
       .returns("# Test Content\n\nThis is scraped article.")
 

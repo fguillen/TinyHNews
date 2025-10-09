@@ -50,7 +50,7 @@ module TinyHNews
 
         comment = TinyHNews::API.comment(comment_id)
 
-        aggregated_comments << ToMarkdown.from_hml(comment["text"])
+        aggregated_comments << ToMarkdown.from_hml(comment["text"]).strip
 
         next if current_depth + 1 >= @comments_depth
         next if comment["kids"].nil? || comment["kids"].empty?

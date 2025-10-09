@@ -6,9 +6,9 @@ class TestTopStories < Minitest::Test
     TinyHNews::Story.any_instance.expects(:wrap).returns("WRAPPED_STORY").times(5)
 
     top_stories = TinyHNews::TopStories.new(number_of_stories: 5)
-    stories = top_stories.fetch
+    top_stories.fetch
 
-    assert_equal 5, stories.length
-    assert_equal ["WRAPPED_STORY"] * 5, stories
+    assert_equal 5, top_stories.stories.length
+    assert_equal ["WRAPPED_STORY"] * 5, top_stories.stories
   end
 end
