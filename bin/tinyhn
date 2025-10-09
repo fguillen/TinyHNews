@@ -3,18 +3,70 @@
 
 require "bundler/setup"
 require "tiny_hnews"
+require "optparse"
 
-TinyHNews::TopStories.new(number_of_stories: 5, comments_depth: 1, comments_limit: 5).fetch.stories.each do |story|
-  puts "## #{story.title}"
-  puts
-  puts "_by #{story.by} | #{story.url}_"
-  puts
-  puts story.article.split("\n").first(50).join("\n") if story.article
-  puts
-  puts "### Comments"
-  puts
-  puts story.comments
-  puts
-  puts "---"
+options = {
+  number_of_stories: 5,
+  comments_depth: 2,
+  comments_limit: 10,
+  lines: 50,
+  concise: false
+}
+
+OptionParser.new do |opts|
+  opts.banner = "Usage: tinyhn [options]"
+
+  opts.on("-nNUMBER", "--number=NUMBER", Integer, "Number of top stories to fetch (default: 5)") do |n|
+    options[:number_of_stories] = n
+  end
+
+  opts.on("-dDEPTH", "--depth=DEPTH", Integer, "Depth of comments to fetch (default: 2)") do |d|
+    options[:comments_depth] = d
+  end
+
+  opts.on("-lLIMIT", "--limit=LIMIT", Integer, "Limit number of comments per story (default: 10)") do |l|
+    options[:comments_limit] = l
+  end
+
+  opts.on("-c", "--concise", "Only show titles and metadata") do
+    options[:concise] = true
+    options[:comments_depth] = 0
+    options[:comments_limit] = 0
+  end
+
+  opts.on("-l", "--lines", Integer, "Number of lines of the article to show (default: 50)") do |lines|
+    options[:lines] = lines
+  end
+
+  opts.on("-v", "--version", "Show version") do
+    puts "TinyHNews version #{TinyHNews::VERSION}"
+    exit
+  end
+
+  opts.on("-h", "--help", "Prints this help") do
+    puts opts
+    exit
+  end
+end.parse!
+
+TinyHNews::TopStories.new(
+  number_of_stories: options[:number_of_stories],
+  comments_depth: options[:comments_depth],
+  comments_limit: options[:comments_limit]
+).fetch.stories.each do |story|
+  if options[:concise]
+    puts "# #{story.title} by #{story.by} | #{story.descendants} comments | #{story.url}"
+  else
+    puts "# #{story.title}"
+    puts "by #{story.by} | #{story.url}"
+    puts
+    puts story.article.split("\n").first(options[:lines]).join("\n") if story.article
+    puts
+    puts "## Comments"
+    puts
+    puts story.comments.map { "- #{_1}" }.join("\n\n")
+    puts
+    puts "---"
+  end
   puts
 end

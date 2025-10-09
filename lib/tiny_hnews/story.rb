@@ -27,6 +27,7 @@ module TinyHNews
       @kids = response["kids"]
       @score = response["score"]
       @time = response["time"]
+      @descendants = response["descendants"]
       @article = nil
     end
 
